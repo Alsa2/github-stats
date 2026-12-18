@@ -88,6 +88,10 @@ class Queries(object):
                         headers=headers,
                         params=tuple(params.items()),
                     )
+                if r_async.status == 204:
+                    # GitHub has no statistics to return. There is no JSON to parse.
+                    print("GitHub returned no statistics (HTTP 204).")
+                    return {}
                 if r_async.status == 202:
                     # print(f"{path} returned 202. Retrying...")
                     print(f"A path returned 202. Retrying...")
@@ -106,6 +110,9 @@ class Queries(object):
                         headers=headers,
                         params=tuple(params.items()),
                     )
+                    if r_requests.status_code == 204:
+                        print("GitHub returned no statistics (HTTP 204).")
+                        return {}
                     if r_requests.status_code == 202:
                         print(f"A path returned 202. Retrying...")
                         await asyncio.sleep(2)
